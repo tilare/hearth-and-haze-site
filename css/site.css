@@ -1,0 +1,202 @@
+/* Colors are those of the game's launcher. */
+@font-face { font-family: "Fell SC"; src: url("../fonts/fell-sc.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fell"; src: url("../fonts/fell.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Fell"; font-style: italic; src: url("../fonts/fell-italic.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hearth Text"; font-weight: 400 700; src: url("../fonts/text.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hearth Text"; font-weight: 400 700; font-style: italic; src: url("../fonts/text-italic.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --cream: #f6e6c8; --amber: #ffd08a; --brass: #d9943f; --quiet: #d6c5c8;
+  --plum: #2a1a34; --plum-light: #4a2c50; --edge: #6b3f6c; --night: #1b1022;
+  --added: #9edb99; --changed: #ccadec; --fixed: #ffd08a; --removed: #f2948c;
+  --round: 20px; --gap: clamp(1.25rem, 4vw, 3.5rem);
+  --title: "Fell SC", "IM Fell English SC", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(100%, .5rem + .52vw, 145%); scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--cream); font: 400 1.09rem/1.65 "Hearth Text", Georgia, serif; overflow-x: clip; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-family: var(--title); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); color: var(--amber); text-shadow: 0 1px 2px rgb(27 16 34 / .8), 0 0 16px rgb(27 16 34 / .75), 0 0 44px rgb(27 16 34 / .7); }
+p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--amber); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 6px; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 20; background: var(--plum); padding: .7rem 1.1rem; border-radius: 10px; }
+.skip:focus { top: 1rem; }
+
+/* ---- The valley behind everything */
+.sky, .air { position: fixed; inset: 0; pointer-events: none; }
+.sky { z-index: -2; background: var(--night); }
+.air { z-index: -1; width: 100%; height: 100%; }
+.sky-layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; }
+.sky-layer[data-time="sunset"] { opacity: 1; background-image: url("../media/valley/sunset.webp"); }
+.sky-veil { position: absolute; inset: 0; background: linear-gradient(rgb(27 16 34 / .58), rgb(27 16 34 / .72)); }
+
+/* ---- The bar with the sun and the moon */
+.bar { position: fixed; z-index: 10; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: .7rem clamp(1rem, 3vw, 2.4rem); transition: background .5s, box-shadow .5s; }
+.bar.solid { background: rgb(27 16 34 / .82); box-shadow: 0 1px 0 rgb(107 63 108 / .6); backdrop-filter: blur(10px); }
+.bar-name { font: 1.35rem/1 var(--title); color: var(--cream); text-decoration: none; opacity: 0; transition: opacity .5s; }
+.bar.solid .bar-name, .bar-name:focus-visible, html:not(.js) .bar-name, .plain .bar-name { opacity: 1; }
+.bar nav { justify-self: end; display: flex; gap: clamp(.9rem, 2vw, 1.7rem); }
+.bar nav a { color: var(--cream); text-decoration: none; font-size: 1rem; padding: .35rem 0; white-space: nowrap; text-shadow: 0 1px 8px var(--night); }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--amber); }
+.dial { width: 96px; height: 34px; overflow: visible; }
+html:not(.js) .dial { visibility: hidden; }
+html:not(.js) .bar { background: rgb(27 16 34 / .92); }
+html:not(.js) .shapes { display: none; }
+.dial-arc { fill: none; stroke: var(--cream); stroke-opacity: .35; stroke-dasharray: 1 5; stroke-linecap: round; stroke-width: 1.6; }
+.dial-sun { fill: var(--amber); stroke: var(--amber); stroke-width: 1.4; stroke-linecap: round; }
+.dial-moon { fill: #dfe3ff; }
+
+/* ---- Opening, and the flight through the arch */
+.flight { position: relative; }
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+.fly .flight { height: 520vh; }
+.fly .stage { position: sticky; top: 0; --edge-fade: 0%; -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--edge-fade)); mask-image: linear-gradient(to top, transparent, #000 var(--edge-fade)); }
+.stage-first img, .stage-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.stage-film { opacity: 0; }
+.stage-shade { position: absolute; inset: 0; background: linear-gradient(rgb(27 16 34 / .45), transparent 26%, transparent 55%, rgb(27 16 34 / .72)); }
+.opening { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 1.2rem 9vh; }
+.title { position: relative; }
+.title canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+h1 { font-size: clamp(3.3rem, 11.6vw, 10rem); line-height: 1; letter-spacing: .01em; color: var(--cream); text-shadow: 0 3px 0 rgb(42 26 52 / .75), 0 6px 34px rgb(42 26 52 / .75); }
+.smoking h1 { color: transparent; text-shadow: none; }
+.tagline { font: italic clamp(1.3rem, 2.5vw, 1.95rem)/1.3 "Fell", Georgia, serif; margin: 1.1rem 0 2.2rem; text-shadow: 0 1px 3px var(--plum), 0 0 22px var(--plum); }
+.buttons { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin: 0; max-width: none; }
+.button { font: 1.35rem/1 var(--title); padding: .85rem 1.7rem .95rem; border-radius: 14px; text-decoration: none; color: var(--plum); background: linear-gradient(#ffd896, #eeb05c); box-shadow: inset 0 1px 0 #fff3d6, inset 0 -3px 0 #c47f33, 0 8px 26px rgb(27 16 34 / .5); transition: transform .25s, filter .25s; }
+a.button[href]:hover { transform: translateY(-2px); filter: brightness(1.07); color: var(--plum); }
+.button.quiet, .button.waiting { color: var(--cream); background: rgb(42 26 52 / .82); box-shadow: inset 0 0 0 1.5px var(--edge), 0 8px 26px rgb(27 16 34 / .4); }
+.button.quiet[href]:hover { color: #fff; }
+.button.waiting { color: var(--amber); box-shadow: inset 0 0 0 1.5px var(--brass), 0 8px 26px rgb(27 16 34 / .4); cursor: default; }
+.come-in { position: absolute; left: 50%; bottom: 2.6vh; transform: translateX(-50%); display: grid; justify-items: center; gap: .3rem; color: var(--cream); text-decoration: none; font: italic 1.2rem "Fell", Georgia, serif; text-shadow: 0 1px 8px var(--night); }
+.come-in svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nod 3.2s ease-in-out infinite; }
+@keyframes nod { 50% { transform: translateY(6px); } }
+.caption { position: absolute; left: clamp(1.2rem, 6vw, 6rem); right: 1.2rem; bottom: 11vh; margin: 0; max-width: 17em; font: italic clamp(1.6rem, 3.6vw, 2.9rem)/1.2 "Fell", Georgia, serif; text-shadow: 0 2px 4px var(--night), 0 0 30px var(--night), 0 0 60px var(--night); opacity: 0; }
+html:not(.fly) .caption { display: none; }
+.fly .room-still { display: none; }
+
+/* ---- Parts of the day */
+.part { position: relative; max-width: 75rem; margin: 0 auto; padding: clamp(4rem, 9vh, 6.5rem) clamp(1.1rem, 4vw, 2.5rem); }
+.part.intro { padding-top: clamp(5rem, 18vh, 11rem); display: grid; justify-items: center; }
+.room-still { margin: 0 0 3rem; }
+.lead { font: 400 clamp(1.7rem, 3.5vw, 2.75rem)/1.32 "Fell", Georgia, serif; max-width: 25em; text-align: center; text-shadow: 0 1px 12px var(--night); }
+.lead em { color: var(--amber); }
+.aside { max-width: 44ch; margin: 1rem 0 0; text-align: center; color: var(--cream); font-size: 1.15rem; }
+.wide, .shown, .part figure { position: relative; margin: 0; }
+.clip-frame, .part figure > img { position: relative; border-radius: var(--round); overflow: hidden; background: var(--plum); box-shadow: 0 0 0 1.5px rgb(107 63 108 / .75), 0 26px 70px rgb(12 6 18 / .6); }
+.clip, .part figure > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+html:not(.js) .clip { border-radius: var(--round); }
+.clip-stop { position: absolute; right: .7rem; bottom: .7rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(27 16 34 / .72); color: var(--cream); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .25s; }
+.clip-stop svg { width: 16px; fill: currentColor; }
+.clip-frame:hover .clip-stop, .clip-stop:focus-visible, .clip-frame.paused .clip-stop { opacity: 1; }
+@media (hover: none) { .clip-stop { opacity: .75; } }
+.under { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; align-items: end; gap: var(--gap); margin-top: 2.2rem; }
+.under h2, .words h2 { margin-bottom: 1.1rem; }
+.under p:last-child, .words p:last-child { margin-bottom: 0; }
+.under.inset { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+.under.inset .tilt { margin-top: -5.5rem; transform: rotate(1.6deg); z-index: 1; }
+figcaption { padding: .8rem .3rem 0; font-size: 1rem; line-height: 1.5; color: var(--cream); }
+.tilt figcaption, .passers figcaption { font: italic 1.2rem/1.4 "Fell", Georgia, serif; text-align: center; }
+.shapes { display: flex; flex-wrap: wrap; gap: .5rem; padding: .4rem; border-radius: 18px; background: rgb(27 16 34 / .7); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.shapes button { font: 1.2rem/1 var(--title); color: var(--cream); background: none; border: 0; border-radius: 13px; padding: .8rem 1.15rem .9rem; cursor: pointer; transition: background .3s, color .3s; }
+.shapes button:hover { background: rgb(74 44 80 / .7); }
+.shapes button[aria-pressed="true"] { background: var(--amber); color: var(--plum); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: var(--gap); align-items: center; }
+.pair.flipped { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.centered { text-align: center; margin: 0 auto 5rem; }
+.passers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); }
+.passers figure:last-child { margin-top: 3.5rem; }
+.things { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.2rem clamp(1rem, 2.2vw, 1.8rem); }
+.things figure { grid-column: span 2; }
+.things .big { grid-column: span 4; grid-row: span 2; }
+.things b { display: block; font: 1.35rem/1.25 var(--title); color: var(--amber); }
+.things figcaption { max-width: 52ch; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; max-width: 27rem; display: grid; gap: 1rem; }
+.friends .under { grid-template-columns: 1fr 1fr; align-items: start; padding: clamp(1.3rem, 3vw, 2.2rem); border-radius: var(--round); background: rgb(30 18 38 / .84); box-shadow: 0 0 0 1.5px rgb(107 63 108 / .75), 0 26px 70px rgb(12 6 18 / .45); }
+.steps li { text-wrap: pretty; counter-increment: step; padding-left: 3rem; position: relative; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: .1rem; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; border-radius: 50%; font: 1.25rem/1 var(--title); color: var(--plum); background: var(--amber); }
+.code { display: flex; gap: .4rem; margin-top: .8rem; }
+kbd { font: 1.5rem/1 var(--title); min-width: 2.6rem; text-align: center; padding: .55rem .4rem .7rem; color: var(--cream); background: var(--plum-light); border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--edge), inset 0 -4px 0 #321d38; }
+.questions { max-width: 54rem; }
+.questions h2 { margin-bottom: 4.6rem; text-align: center; }
+.list { position: relative; background: rgb(30 18 38 / .9); border-radius: var(--round); box-shadow: 0 0 0 1.5px rgb(107 63 108 / .85), 0 26px 70px rgb(12 6 18 / .5); padding: .5rem clamp(1rem, 3vw, 2rem); }
+details + details { border-top: 1px solid rgb(107 63 108 / .6); }
+summary { cursor: pointer; list-style: none; padding: 1.05rem 2.2rem 1.05rem 0; font: 1.4rem/1.3 "Fell", Georgia, serif; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: .4rem; top: 1.55rem; width: .6rem; height: .6rem; border: solid var(--amber); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .3s; }
+details[open] > summary::after { transform: translateY(.35rem) rotate(225deg); }
+summary:hover { color: var(--amber); }
+details p { padding-bottom: .4rem; }
+.farewell { text-align: center; min-height: 82vh; display: grid; align-content: center; justify-items: center; }
+.farewell h2 { font-size: clamp(2.8rem, 8vw, 6rem); color: var(--cream); }
+.farewell p { font: italic 1.6rem "Fell", Georgia, serif; margin: .8rem 0 2rem; text-shadow: 0 1px 2px var(--night), 0 0 12px var(--night), 0 0 30px var(--night); }
+
+footer { background: rgb(27 16 34 / .92); border-top: 1px solid rgb(107 63 108 / .7); }
+.foot { max-width: 75rem; margin: 0 auto; padding: 2.4rem clamp(1.1rem, 4vw, 2.5rem); font-size: 1rem; }
+.foot p { max-width: 74ch; }
+.foot a, .foot button { margin-right: 1.2rem; }
+.thanks a { margin: 0; }
+.foot button { font: inherit; color: var(--amber); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.thanks { color: var(--quiet); font-size: .94rem; margin: 0; }
+
+/* ---- Rising out of haze */
+.js .rise { opacity: 0; filter: blur(9px); translate: 0 34px; transition: opacity 1.1s ease-out, filter 1.1s ease-out, translate 1.3s cubic-bezier(.2, .7, .2, 1); }
+.js .rise.here { opacity: 1; filter: none; translate: none; }
+
+/* ---- The cat */
+.cat { position: absolute; z-index: 4; width: clamp(96px, 12.5vw, 10.5rem); max-width: none; cursor: pointer; filter: drop-shadow(0 6px 7px rgb(12 6 18 / .5)); }
+.cat[hidden] { display: none; }
+.cat-says { position: absolute; z-index: 5; margin: 0; translate: -50% -100%; padding: .35rem .95rem .45rem; border-radius: 12px; background: var(--night); box-shadow: 0 0 0 1.5px var(--edge); font: italic 1.15rem/1.3 "Fell", Georgia, serif; white-space: nowrap; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.cat-says.here { opacity: 1; }
+
+/* ---- Patch notes */
+.notes { max-width: 51rem; margin: 0 auto; padding: 9rem clamp(1.1rem, 4vw, 2rem) 6rem; }
+.notes > h1 { font-size: clamp(2.8rem, 7vw, 4.6rem); margin-bottom: 1rem; }
+.notes > p { font-size: 1.15rem; margin-bottom: 2.6rem; }
+.note { background: rgb(30 18 38 / .9); border-radius: 16px; box-shadow: 0 0 0 1.5px rgb(107 63 108 / .85); padding: .25rem clamp(1rem, 3vw, 1.7rem); margin-bottom: .9rem; }
+.note summary { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; }
+.note summary h2 { font: 1.45rem/1.25 "Fell", Georgia, serif; color: inherit; text-shadow: none; }
+.note time { font: 1rem/1.3 "Hearth Text", Georgia, serif; color: var(--quiet); white-space: nowrap; }
+.note h3 { font: 1.2rem/1 var(--title); margin: .9rem 0 .4rem; }
+.note ul { margin: 0 0 1.2rem; padding-left: 1.15rem; }
+.note li { margin: .25rem 0; }
+.added { color: var(--added); } .changed { color: var(--changed); } .fixed { color: var(--fixed); } .removed { color: var(--removed); }
+.lost { min-height: 100vh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 2rem; }
+.lost img { width: 210px; margin-bottom: 1.4rem; }
+
+@media (max-width: 860px) {
+  .pair, .pair.flipped, .under, .under.inset, .friends .under { grid-template-columns: minmax(0, 1fr); }
+  .pair .words { order: 2; }
+  .under.inset .tilt { margin-top: 0; }
+  .shapes { justify-self: start; }
+  .things { grid-template-columns: 1fr 1fr; }
+  .things figure { grid-column: span 1; }
+  .things .big, .things figure:last-child { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 700px) {
+  body { font-size: 1.05rem; }
+  .bar { grid-template-columns: 1fr auto; row-gap: 0; padding-block: .5rem; }
+  .dial { width: 74px; height: 27px; }
+  .bar nav { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
+  .bar nav a { font-size: .95rem; padding: .55rem 0; }
+  h1 { font-size: 18.5vw; }
+  /* The raven sits beside a picture this narrow. */
+  .caption[data-raven] { display: none; }
+  html { scroll-padding-top: 6.6rem; }
+  .bar:not(.solid) .dial { opacity: 1; }
+  .fly .flight { height: 420vh; }
+  .sky-layer[data-time="sunset"] { background-image: url("../media/valley/sunset-small.webp"); }
+}
+@media (max-width: 520px) {
+  .things, .passers { grid-template-columns: 1fr; }
+  .passers figure:last-child { margin-top: 0; }
+  .note summary { grid-template-columns: 1fr; gap: .1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .come-in svg { animation: none; }
+  .js .rise { opacity: 1; filter: none; translate: none; transition: none; }
+  * { transition-duration: .01ms !important; }
+}

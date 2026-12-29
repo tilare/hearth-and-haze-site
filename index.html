@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Haze: a tower, a pipe, and no particular plans</title>
+<meta name="description" content="A cozy first-person sandbox in a wizard's tower, alone or with up to three friends. Blow smoke that turns into ships and dragons, ride a toy train along the bookshelves, fish through a portal off the balcony.">
+<meta name="theme-color" content="#1b1022">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hearth &amp; Haze">
+<meta property="og:description" content="A tower, a pipe, and no particular plans.">
+<!-- The two addresses below have to change with the domain. -->
+<meta property="og:url" content="https://tilare.github.io/hearth-and-haze-site/">
+<meta property="og:image" content="https://tilare.github.io/hearth-and-haze-site/media/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.png">
+<link rel="preload" href="fonts/fell-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/main.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#tower">Skip to the tower</a>
+
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer" data-time="sunset"></div>
+  <div class="sky-layer" data-time="night"></div>
+  <div class="sky-layer" data-time="morning"></div>
+  <div class="sky-veil"></div>
+</div>
+<canvas class="air" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Hearth &amp; Haze</a>
+  <svg class="dial" viewBox="0 0 96 34" aria-hidden="true">
+    <path class="dial-arc" d="M6 30 A42 21 0 0 1 90 30"/>
+    <g class="dial-sun"><circle r="4.6"/><path d="M0-8.6V-6.6M0 8.6V6.6M-8.6 0H-6.6M8.6 0H6.6M-6-6-4.7-4.7M6 6 4.7 4.7M-6 6-4.7 4.7M6-6 4.7-4.7"/></g>
+    <g class="dial-moon"><path d="M2.4-5.6A6 6 0 1 0 2.4 5.6 4.7 4.7 0 1 1 2.4-5.6Z"/></g>
+  </svg>
+  <nav aria-label="Main">
+    <a href="#tower">The tower</a>
+    <a href="#friends">With friends</a>
+    <a href="#questions">Questions</a>
+    <a href="notes.html">Patch notes</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="flight" aria-label="Hearth &amp; Haze">
+  <div class="stage">
+    <picture class="stage-first">
+      <source media="(max-width: 700px)" srcset="media/valley/sunset-small.webp">
+      <img src="media/valley/sunset.webp" alt="A wide valley at sunset, with snowy mountains, a forest and a village far below" fetchpriority="high">
+    </picture>
+    <canvas class="stage-film" aria-hidden="true"></canvas>
+    <div class="stage-shade" aria-hidden="true"></div>
+
+    <div class="opening">
+      <div class="title"><h1>Hearth &amp; Haze</h1></div>
+      <p class="tagline">A tower, a pipe, and no particular plans.</p>
+      <p class="buttons">
+        <a class="button waiting" data-download>Coming soon</a>
+        <a class="button quiet" href="https://discord.gg/37RwDS9qU7">Join the Discord</a>
+      </p>
+    </div>
+    <a class="come-in" href="#tower"><span>Come in</span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M2 2l8 8 8-8"/></svg></a>
+
+    <p class="caption" data-raven data-from=".27" data-to=".49">Mind the raven. It keeps count.</p>
+    <p class="caption" data-from=".74" data-to="1.2">And here you are. You are The Wizard, and all of this is yours.</p>
+  </div>
+</section>
+
+<section class="part intro" id="tower" data-sky="sunset" data-air="motes">
+  <figure class="room-still"><img src="media/pictures/room.webp" width="1200" height="675" loading="lazy" alt="The round tower room at sunset, with a hearth, a hammock, an aquarium and a large rug"></figure>
+  <p class="lead rise">You live high above a valley, in one round room with a fire, a hammock, a kettle and far too many bottles. <em>Everything you do changes the room a little,</em> and much of it is remembered.</p>
+  <p class="aside rise">Put out the fire, and frost creeps over the windows. Send a smoke ring past the skull, and it gives you a score. Leave crumbs, and a raven brings the post.</p>
+</section>
+
+<section class="part" data-sky="sunset" data-air="haze">
+  <div class="wide rise" data-perch="78">
+    <video class="clip" data-clip="ship" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/ship.webp" aria-label="A cloud of smoke turns into a sailing ship and crosses the tower room"></video>
+  </div>
+  <div class="under">
+    <div class="rise">
+      <h2>Smoke that takes shape</h2>
+      <p>A ring is only the beginning. Experiment, and it becomes a ship under full sail, a jellyfish, or a small dragon that does not listen.</p>
+    </div>
+    <div class="shapes rise" role="group" aria-label="Choose a shape">
+      <button type="button" data-shape="ship" aria-pressed="true">Ship</button>
+      <button type="button" data-shape="jellyfish" aria-pressed="false">Jellyfish</button>
+      <button type="button" data-shape="smoke-dragon" aria-pressed="false">Dragon</button>
+    </div>
+  </div>
+</section>
+
+<section class="part pair" data-sky="dusk" data-air="embers">
+  <div class="words rise">
+    <h2>Light it with a flick</h2>
+    <p>The hearth, the stove, the lanterns: your wand sees to all of them. A flick for a spark, a gust to snuff it out.</p>
+    <p>Leave the fire out too long, and the windows will have noticed.</p>
+  </div>
+  <div class="shown rise" data-perch="24">
+    <video class="clip" data-clip="fire" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/fire.webp" aria-label="A wand sends a spark into the dark hearth, and the fire catches"></video>
+  </div>
+</section>
+
+<section class="part pair flipped" data-sky="dusk" data-air="motes">
+  <div class="shown rise">
+    <video class="clip" data-clip="cat" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/cat.webp" aria-label="A hand strokes a large orange cat on a rug"></video>
+  </div>
+  <div class="words rise">
+    <h2>There is a cat</h2>
+    <p>Large, orange, and it only ever moves while you are not looking. Sit down for a while, and it may take your lap.</p>
+    <p>It has found its way onto this page as well. We did not plan that.</p>
+  </div>
+</section>
+
+<section class="part" data-sky="night" data-air="stars">
+  <div class="wide rise" data-perch="16">
+    <video class="clip" data-clip="stars" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/stars.webp" aria-label="The roof of the tower dissolves into a night sky with nebulas and a ringed planet"></video>
+  </div>
+  <div class="under inset">
+    <div class="rise">
+      <h2>Potions, mushrooms and stranger things</h2>
+      <p>Star Tincture takes the roof off and puts a galaxy there instead. Moon Caps make you as small as a mouse, and the armchair as large as a cathedral.</p>
+      <p>If it gets to be too much, ring the brass bell.</p>
+    </div>
+    <figure class="rise tilt"><img src="media/pictures/trip_mushrooms.webp" width="1200" height="675" loading="lazy" alt="The armchair towering over a very small wizard, among glowing mushrooms"><figcaption>The armchair, after a few Moon Caps</figcaption></figure>
+  </div>
+</section>
+
+<section class="part pair" data-sky="night" data-air="stars">
+  <div class="words rise">
+    <h2>A hot tub, for later</h2>
+    <p>Wood-fired, and open to snow and northern lights. Raise a soap bubble over it, fill it with smoke, and pop it: the whole cloud rolls over the railing and down into the valley.</p>
+    <p>The village has not complained yet.</p>
+  </div>
+  <div class="shown rise" data-perch="70">
+    <video class="clip" data-clip="tub" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/tub.webp" aria-label="Two wizards in a hot tub under a soap bubble full of haze, until it pops under the northern lights"></video>
+  </div>
+</section>
+
+<section class="part pair flipped" data-sky="night" data-air="stars">
+  <div class="shown rise">
+    <video class="clip" data-clip="portal" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/portal.webp" aria-label="A line is cast off the balcony into a round portal of water, and comes back with a boot"></video>
+  </div>
+  <div class="words rise">
+    <h2>Fish through a portal</h2>
+    <p>Cast from the balcony, and a hole full of water opens in the air. Fish move into your aquarium. Most catches are not fish.</p>
+    <p>The first one is always a left boot.</p>
+  </div>
+</section>
+
+<section class="part" data-sky="night" data-air="stars">
+  <h2 class="centered rise">Somebody is always passing by</h2>
+  <div class="passers">
+    <figure class="rise" data-perch="8">
+      <video class="clip" data-clip="dragon" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/dragon.webp" aria-label="A red dragon flies past snowy mountains by day"></video>
+      <figcaption>By day, a dragon. Far away, thankfully.</figcaption>
+    </figure>
+    <figure class="rise">
+      <video class="clip" data-clip="witch" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/witch.webp" aria-label="A witch on a broom with a lantern leaves a trail of sparks across the night sky"></video>
+      <figcaption>By night, a witch. She has right of way.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part" data-sky="night" data-air="stars">
+  <h2 class="centered rise">And a room full of smaller things</h2>
+  <div class="things">
+    <figure class="big rise" data-perch="60"><video class="clip" data-clip="train" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/train.webp" aria-label="Tiny wizards ride a toy train past books and small houses, and through a book with a hole in it"></video><figcaption><b>The train of the high shelf</b> Board it while you are tiny. It runs past a town of mice, through a book, and over the mantel.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/mirror.webp" width="1200" height="675" loading="lazy" alt="A wizard with a white beard and huge amber eyes in a standing mirror"><figcaption><b>The mirror</b> Mix robes, hats and boots. It will have something to say about it.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/telescope.webp" width="728" height="409" loading="lazy" alt="Stars joined into the shape of a cat, seen through a telescope"><figcaption><b>The telescope</b> Join stars as you please. Some of them have been waiting for it.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/lute.webp" width="816" height="459" loading="lazy" alt="Hands playing a lute before the fire, with lights rising from the strings"><figcaption><b>The lute</b> Eight strings, and a few melodies that do things.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/little_land.webp" width="1200" height="675" loading="lazy" alt="A tiny village with a purple tower under a glass dome"><figcaption><b>The little land</b> It has days, weather and seven inhabitants. Visit them often.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/book.webp" width="1200" height="675" loading="lazy" alt="An open book on a lectern of twisted roots, with a small lantern"><figcaption><b>The self-turning book</b> It is writing a novel about you. It crosses a lot out.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/toad.webp" width="1200" height="675" loading="lazy" alt="A large toad on a hat, watched by a skull"><figcaption><b>The toad</b> Do not ask about its past.</figcaption></figure>
+    <figure class="big rise"><img src="media/pictures/grimoire.webp" width="1200" height="675" loading="lazy" alt="An open picture book with drawings of the cat, the toad, the raven and others"><figcaption><b>The Grimoire</b> A picture book of everything you discover, with riddles for what you have not.</figcaption></figure>
+    <figure class="rise"><img src="media/pictures/jar.webp" width="1200" height="675" loading="lazy" alt="A small blue world with a tower on it, inside a glass jar"><figcaption><b>A universe in a jar</b> Tap on the glass. Somebody in there taps back.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part friends" id="friends" data-sky="dawn" data-air="motes">
+  <div class="wide rise" data-perch="20">
+    <video class="clip" data-clip="dance" width="1280" height="720" muted loop playsinline preload="none" poster="media/clips/dance.webp" aria-label="Three wizards dance on the rug before the fire"></video>
+  </div>
+  <div class="under">
+    <div class="rise">
+      <h2>Room for four</h2>
+      <p>Up to four wizards share one tower over Steam. Pass a joint, dance, play chess, watch YouTube on a bedsheet, or take a trip together. Nobody is given anything they did not say yes to.</p>
+    </div>
+    <ol class="steps rise">
+      <li>Everybody starts Steam and the game. Steam will insist that you are playing &ldquo;Spacewar&rdquo;. Let it.</li>
+      <li>One of you opens the tower and gets a code of four characters.</li>
+      <li>The others enter it, and arrive in a circle of light.<span class="code" aria-hidden="true"><kbd>M</kbd><kbd>O</kbd><kbd>S</kbd><kbd>S</kbd></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="part questions" id="questions" data-sky="morning" data-air="motes">
+  <h2 class="rise">Questions, and what we call answers</h2>
+  <div class="list rise" data-perch="82">
+    <details><summary>When can I play it?</summary><p>Soon. The Wizard was asked for a date and said &ldquo;in a minute&rdquo;. The Discord will be the first to know.</p></details>
+    <details><summary>What do I do in there?</summary><p>Whatever you feel like. Smoke, fish, play the lute, read, sit in the hammock and watch it snow. The tower remembers most of it, and there is a great deal to find.</p></details>
+    <details><summary>What do I need?</summary><p>A PC with 64-bit Windows 10 or 11, a mouse and a keyboard. The settings go from Low to Max Beauty, with FSR 2 for every graphics card and DLSS for NVIDIA RTX cards. To play with friends, everybody needs Steam.</p></details>
+    <details><summary>Can I play alone?</summary><p>Yes. The skull, the toad, the raven and the cat are company of a kind.</p></details>
+    <details><summary>Do the trips get intense?</summary><p>They are strong, but made to be comfortable, without harsh flashing. In the settings you can make them much gentler, and dim the lightning and the swaying.</p></details>
+    <details><summary>Is it for children?</summary><p>No. It is a cozy game for adults: there is pipeweed, beer, mushrooms and a toad.</p></details>
+    <details><summary>What is in the egg?</summary><p>We would rather not say.</p></details>
+    <details><summary>May I lick the toad?</summary><p>There is a sign.</p></details>
+  </div>
+</section>
+
+<section class="part farewell" data-sky="morning" data-air="haze">
+  <h2 class="rise">The kettle is on</h2>
+  <p class="rise">Come and wait with us.</p>
+  <p class="buttons rise">
+    <a class="button waiting" data-download>Coming soon</a>
+    <a class="button quiet" href="https://discord.gg/37RwDS9qU7">Join the Discord</a>
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <p><b>Hearth &amp; Haze</b> is made by Zaltware. A game for adults.</p>
+    <p><a href="notes.html">Patch notes</a> <a href="https://discord.gg/37RwDS9qU7">Discord</a> <button type="button" class="still" hidden>Pause all moving pictures</button></p>
+    <p class="thanks">Everything moving on this page was filmed in the game. Made with <a href="https://godotengine.org">Godot</a>. Letters: IM Fell by Igino Marini, and Lora. Steam, YouTube, Discord, NVIDIA and AMD belong to their owners, who have nothing to do with this tower.</p>
+  </div>
+</footer>
+<img class="cat" alt="" hidden>
+<p class="cat-says" role="status"></p>
+</body>
+</html>
