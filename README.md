@@ -14,7 +14,7 @@ and open http://localhost:8000.
 |---|---|
 | Texts of the page | `index.html` |
 | Colors and sizes | the top of `css/site.css` |
-| **Switch on Download** | `const DOWNLOAD = ''` at the top of `js/main.js`: put the address of the installer between the quotes. "Coming soon" becomes "Download" everywhere |
+| **Where Download leads** | `const DOWNLOAD` at the top of `js/main.js`: always the newest installer. Empty, the buttons say "Coming soon" |
 | Discord invitation | search for `discord.gg` in all `.html` files |
 | Patch notes | `python tools/notes.py "path of the game"` writes `notes.html` anew from the game's history. Read the result before publishing. The script is only on the computer of whoever makes the site |
 | A clip | replace the `.mp4` in `media/clips` and the `.webp` of the same name, which is shown first |

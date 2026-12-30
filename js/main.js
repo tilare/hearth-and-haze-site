@@ -1,5 +1,5 @@
 // Where "Download" leads. Empty means that it is not out yet, and the buttons say "Coming soon".
-const DOWNLOAD = '';
+const DOWNLOAD = 'https://github.com/tilare/hearth-and-haze/releases/latest/download/Hearth-and-Haze-Setup.exe';
 
 import { startTitle } from './title.js';
 import { startFlight } from './flight.js';
