@@ -21,7 +21,7 @@ and open http://localhost:8000.
 
 ## What is where
 - `js/title.js` the title made of smoke, `js/flight.js` the way into the tower, `js/air.js` haze, embers and stars, `js/cat.js` the cat, `js/main.js` everything else
-- `media/flight` the pictures of the flight: `large` for wide windows, `tall` for phones
+- `media/flight` the film of the flight: `large` for wide windows, `tall` for phones. The first scroll starts it, it plays at its own pace, and scrolling on only hurries it
 - `fonts` with their licenses (SIL Open Font License)
 
 Whoever asks their system for less motion gets a page that stands still, and without JavaScript everything can still be read.

@@ -1,55 +1,85 @@
-// The way through the arch, moved by scrolling: 101 pictures of the game's own opening flight.
-const COUNT = 101;
+// The way through the arch: the game's own opening flight, as a film. Scrolling sets it going, but it keeps its own time.
 const clamp = v => Math.min(1, Math.max(0, v));
 const soft = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const FASTEST = 2.5;    // for those who scroll on while it plays
+const BACK = .7;        // seconds from anywhere back to the title
 
 export function startFlight(section, title) {
-  const stage = section.querySelector('.stage'), canvas = stage.querySelector('.stage-film'), pen = canvas.getContext('2d');
+  const stage = section.querySelector('.stage'), film = stage.querySelector('.stage-film');
   const opening = stage.querySelector('.opening'), comeIn = stage.querySelector('.come-in');
   const captions = [...stage.querySelectorAll('.caption')].map(e => ({ e, from: +e.dataset.from, to: +e.dataset.to }));
-  const tall = innerWidth / innerHeight < .8, folder = `media/flight/${tall ? 'tall' : 'large'}/`;
-  const frames = new Array(COUNT); let drawn = -1, wanted = 0, smooth = 0, running = false;
+  // away: scrolled off the title. there: 1 in the flight, 0 at the title, between them on the way back.
+  let away = false, there = 0, called = false, calledAt = 0, running = false, before = 0, rate = 1;
 
-  // Every eighth picture first, so that the way is there early; then those in between.
-  const order = []; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < COUNT; i += step) if (!order.includes(i)) order.push(i);
-  let next = 0;
-  function fetchNext() {
-    if (next >= order.length) return;
-    const i = order[next++], img = new Image(); img.decoding = 'async';
-    img.src = folder + String(i).padStart(3, '0') + '.webp';
-    img.decode().then(() => { frames[i] = img; if (Math.abs(i - wanted) < 9) { drawn = -1; wake(); } }, () => {}).then(fetchNext);
-  }
-  const begin = () => { for (let i = 0; i < 6; i++) fetchNext(); };
-  if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  // Fetched once the rest of the page is there, or at the first scroll if that comes sooner.
+  film.muted = true;
+  function fetchFilm() { if (!film.src) { film.preload = 'auto'; film.src = `media/flight/${innerWidth / innerHeight < .8 ? 'tall' : 'large'}.mp4`; } }
+  if (document.readyState === 'complete') fetchFilm(); else addEventListener('load', fetchFilm, { once: true });
 
-  function nearest(i) { for (let d = 0; d < COUNT; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; } return -1; }
-  function draw() {
-    const i = nearest(Math.round(wanted)); if (i < 0 || i === drawn) return;
-    const img = frames[i], w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
-    const cw = Math.round(w * dpr), ch = Math.round(h * dpr); if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
-    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-    pen.imageSmoothingQuality = 'high'; pen.drawImage(img, (cw - iw) / 2, (ch - ih) / 2, iw, ih); drawn = i;
+  const travel = () => clamp(-section.getBoundingClientRect().top / (section.offsetHeight - innerHeight));
+  const flown = () => film.ended ? 1 : film.duration ? clamp(film.currentTime / film.duration) : 0;
+  function toEnd() {
+    fetchFilm();
+    const jump = () => { film.currentTime = film.duration; };
+    if (film.readyState) jump(); else film.addEventListener('loadedmetadata', jump, { once: true });
   }
-  function show(p) {
-    title.gone = clamp(p / .16);
-    const left = soft(p, .05, .15); opening.style.setProperty('--left', left);
+  // A browser that will not play it (saving power, say) shows the room at once.
+  function play() { fetchFilm(); film.play().catch(e => { if (e.name === 'NotAllowedError') { toEnd(); wake(); } }); }
+
+  function show() {
+    const p = flown(), left = soft(p, .01, .13) * there;
+    title.gone = clamp(p / .14) * there;
+    opening.style.setProperty('--left', left);
     for (const e of opening.children) if (!e.classList.contains('title')) { e.style.opacity = 1 - left; e.style.translate = `0 ${-26 * left}px`; }
     if (!document.documentElement.classList.contains('smoking')) opening.querySelector('.title').style.opacity = 1 - left;
-    opening.style.visibility = p > .17 ? 'hidden' : ''; comeIn.style.opacity = 1 - soft(p, .01, .07); comeIn.style.visibility = p > .08 ? 'hidden' : '';
-    wanted = clamp((p - .04) / .88) * (COUNT - 1); draw();
-    canvas.style.opacity = drawn >= 0 ? soft(p, .015, .06) : 0;
-    for (const c of captions) c.e.style.opacity = soft(p, c.from, c.from + .06) * (1 - soft(p, c.to - .06, c.to));
-    stage.style.setProperty('--edge-fade', soft(p, .93, 1) * 26 + '%');
+    opening.style.visibility = left >= 1 ? 'hidden' : '';
+    const asked = soft(p, 0, .05) * there; comeIn.style.opacity = 1 - asked; comeIn.style.visibility = asked >= 1 ? 'hidden' : '';
+    film.style.opacity = soft(p, 0, .05) * there;
+    for (const c of captions) c.e.style.opacity = soft(p, c.from, c.from + .06) * (1 - soft(p, c.to - .06, c.to)) * there;
+    stage.style.setProperty('--edge-fade', soft(travel(), .75, 1) * 26 + '%');
   }
-  const progress = () => clamp(-section.getBoundingClientRect().top / (section.offsetHeight - innerHeight));
-  // Follows the wheel a little late, so that a notch is a glide and not a jump.
-  function step() {
-    const goal = progress(); smooth += (goal - smooth) * .16;
-    if (Math.abs(goal - smooth) < .0004) { smooth = goal; running = false; } else requestAnimationFrame(step);
-    show(smooth);
+
+  function step(now) {
+    const passed = Math.min(.1, (now - before) / 1000); before = now;
+    if (away) {
+      there = 1;
+      // Whoever scrolls ahead of the film hurries it, gently and in steps, since every change costs the browser something.
+      const wish = 1 + (FASTEST - 1) * clamp((travel() - flown()) * 2.5);
+      rate += (wish - rate) * Math.min(1, passed * 5);
+      const next = Math.round(rate * 4) / 4; if (film.playbackRate !== next) film.playbackRate = next;
+    } else {
+      there = Math.max(0, there - passed / BACK);
+      if (!there) { film.pause(); if (film.currentTime) film.currentTime = 0; rate = 1; }
+    }
+    show();
+    if (away ? !film.ended && !film.paused : there > 0) requestAnimationFrame(step); else running = false;
   }
-  function wake() { if (!running) { running = true; requestAnimationFrame(step); } }
-  addEventListener('resize', () => { drawn = -1; wake(); });
-  smooth = progress(); show(smooth);
-  return wake;
+  function wake() { if (!running) { running = true; before = performance.now(); requestAnimationFrame(step); } }
+
+  function scrolled() {
+    const top = scrollY <= 1;
+    if (!top) called = called && Math.abs(scrollY - calledAt) < 2;
+    if (!away && !top) {
+      away = true;
+      if (section.getBoundingClientRect().bottom <= 0) toEnd(); else if (!film.ended) play();
+    } else if (away && top && !called) away = false;
+    wake();
+  }
+
+  // "Come in" shows the way first, and then goes on into the tower.
+  comeIn.addEventListener('click', e => {
+    if (film.error || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); called = away = true; calledAt = scrollY; play(); wake();
+  });
+  film.addEventListener('ended', () => {
+    wake();
+    if (called) setTimeout(() => {
+      if (!called) return;
+      if (location.hash === comeIn.hash) document.querySelector(comeIn.hash).scrollIntoView(); else location.hash = comeIn.hash;
+      called = false;
+    }, 1400);
+  });
+  film.addEventListener('playing', wake); film.addEventListener('seeked', wake);
+  show();
+  return scrolled;
 }
